@@ -205,6 +205,29 @@
       "heading": "Projets",
       "items": [
         {
+          "id": "e-mxp8zbn4",
+          "title": "Serveur HTTP léger en C - Sockets TCP / Winsock2",
+          "body": "J'ai conçu et développé un serveur HTTP/1.1 léger à partir de zéro en C sous Windows en utilisant l'API native Winsock2 (winsock2.h) et des sockets TCP, sans dépendance à des frameworks réseau externes. L'objectif du projet est de maîtriser la gestion bas niveau des connexions réseau, le cycle de vie des sockets et le fonctionnement interne du protocole HTTP.\nJ'ai structuré l'application selon une architecture modulaire stricte afin de séparer les responsabilités y compris la gestion des sockets TCP (socket), orchestration du serveur (server), l'analyse et la validation des requêtes HTTP (http), ainsi que le routage des ressources (router).\nCe travail m'a permis d'implémenter le parsing manuel des requêtes et la construction des réponses HTTP (en-têtes, codes de statut, gestion des erreurs), tout en appliquant une gestion rigoureuse de la mémoire et des descripteurs sous environnement Windows.",
+          "bullets": [
+            "Développé un serveur HTTP/1.1 modulaire en C sous Windows (Winsock2, MSYS2 GCC) reposant sur un multiplexage d'E/S non bloquantes via WSAPoll et un pool de threads pour la gestion des connexions concurrentes.",
+            "Conçu une architecture découplée (couche socket, moteur serveur, parseur/sérialiseur HTTP/1.1 et base de routage) isolant le traitement bas niveau des sockets TCP de la logique applicative."
+          ],
+          "skills": [
+            "C",
+            "Winsock2",
+            "TCP/IP",
+            "HTTP",
+            "Programmation Socket",
+            "Programmation systèmes",
+            "Multiplexage d'E/S",
+            "Multithreading",
+            "GCC",
+            "CMake",
+            "Git"
+          ],
+          "context": "Projet personnel"
+        },
+        {
           "id": "e-mwmbkrui",
           "title": "Bot Discord – Gestion des statistiques communautaires",
           "body": "J'ai développé un bot Discord modulaire en Python avec la bibliothèque discord.py afin de gérer les statistiques d'une communauté de jeu Roblox comptant environ 3 000 membres. Le bot propose plusieurs fonctionnalités, notamment la consultation des profils individuels, les classements statistiques et les défis hebdomadaires.\nJ'ai organisé l'application en plusieurs modules distincts couvrant ses principales fonctionnalités : gestion de la base de données, génération des classements, tâches automatisées, vérification des membres et intégration avec Roblox.\nJ'ai également assuré le déploiement et l'hébergement du bot sur une machine virtuelle Ubuntu via Oracle Cloud Infrastructure (OCI). J'ai utilisé SSH pour l'accès et l'administration à distance du serveur, ainsi que Git pour le contrôle de version et le transfert des mises à jour du projet.",
@@ -600,12 +623,35 @@
       "heading": "Projects",
       "items": [
         {
+          "id": "e-mxp8zbn4",
+          "title": "Lightweight HTTP/1.1 Server in C - TCP Sockets / Winsock2",
+          "body": "I designed and built a lightweight HTTP/1.1 server from scratch in C on Windows (compiled with GCC via MSYS2) using the native Winsock2 API (winsock2.h) and non-blocking TCP sockets, without relying on external networking frameworks. The goal of the project is to implement low-level connection handling, I/O multiplexing, and HTTP protocol framing from the ground up.\nI structured the codebase into decoupled modules to enforce separation of concerns: TCP socket management (socket), server lifecycle and concurrency (server), HTTP request parsing and response framing (http), and resource routing (router). To handle concurrent connections, I implemented non-blocking I/O multiplexing using WSAPoll paired with a worker thread pool.\nThe socket layer, concurrency engine, and manual HTTP/1.1 parser/serializer (headers, status codes, and error handling) are complete, with the routing baseplate in place to finalize method- and path-based dispatch.",
+          "bullets": [
+            "Built a modular HTTP/1.1 server from scratch in C on Windows (Winsock2, MSYS2 GCC) using non-blocking TCP sockets, WSAPoll I/O multiplexing, and a thread pool for concurrent connection handling.",
+            "Architected a decoupled codebase (socket layer, server core, manual HTTP/1.1 parser/serializer, and routing baseplate) to isolate low-level network I/O from application dispatch logic."
+          ],
+          "skills": [
+            "C",
+            "Winsock2",
+            "TCP/IP",
+            "HTTP",
+            "Socket programming",
+            "I/O Multiplexing",
+            "Multithreading",
+            "Systems programming",
+            "GCC",
+            "CMake",
+            "Git"
+          ],
+          "context": "Personal Project"
+        },
+        {
           "id": "e-mwmbkrui",
           "title": "Discord Bot – Community Statistics Management",
           "body": "I developed a modular Discord bot using Python and discord.py to manage statistics for a Roblox gaming community of approximately 3,000 members. The bot provides features such as individual player profiles, statistical leaderboards, and weekly challenges.\nI structured the application into separate modules to handle its core functionalities, including database management, leaderboard generation, scheduled tasks, member verification, and Roblox-related integrations.\nI also managed the deployment and hosting of the bot on an Ubuntu virtual machine through Oracle Cloud Infrastructure (OCI). I used SSH for remote server access and administration, and Git for version control and transferring project updates to the server.",
           "bullets": [
-            "Developed a modular Discord bot using Python (discord.py) to manage player profiles, statistics, leaderboards, and weekly challenges for a 3,000-member community.",
-            "Deployed and maintained the application on an Ubuntu VM using Oracle Cloud Infrastructure (OCI), with SSH for remote administration and Git for version control and deployment."
+            "Développé un bot Discord modulaire en Python (discord.py) pour gérer les profils, statistiques, classements et défis hebdomadaires d'une communauté Roblox de 3 000 membres.",
+            "Déployé et maintenu l'application sur une VM Ubuntu via Oracle Cloud Infrastructure (OCI), avec SSH pour l'administration à distance et Git pour le contrôle de version et le déploiement."
           ],
           "skills": [
             "Python",
@@ -616,7 +662,7 @@
             "Linux",
             "Ubuntu",
             "Oracle Cloud Infrastructure",
-            "Database Management"
+            "Gestion de bases de données"
           ],
           "context": "Personal Project"
         },

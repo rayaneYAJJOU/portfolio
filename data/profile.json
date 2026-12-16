@@ -70,7 +70,6 @@
           "TCP/IP",
           "Programmation réseaux",
           "Programmation système",
-          "Multithreading",
           "Streamlit",
           "PyQt5",
           "Git",
@@ -211,11 +210,11 @@
       "items": [
         {
           "id": "e-mxp8zbn4",
-          "title": "Serveur HTTP léger en C - Sockets TCP / Winsock2",
-          "body": "J'ai conçu et développé un serveur HTTP/1.1 léger à partir de zéro en C sous Windows en utilisant l'API native Winsock2 (winsock2.h) et des sockets TCP, sans dépendance à des frameworks réseau externes. L'objectif du projet est de maîtriser la gestion bas niveau des connexions réseau, le cycle de vie des sockets et le fonctionnement interne du protocole HTTP.\nJ'ai structuré l'application selon une architecture modulaire stricte afin de séparer les responsabilités y compris la gestion des sockets TCP (socket), orchestration du serveur (server), l'analyse et la validation des requêtes HTTP (http), ainsi que le routage des ressources (router).\nCe travail m'a permis d'implémenter le parsing manuel des requêtes et la construction des réponses HTTP (en-têtes, codes de statut, gestion des erreurs), tout en appliquant une gestion rigoureuse de la mémoire et des descripteurs sous environnement Windows.",
+          "title": "Serveur HTTP en C - Sockets TCP / Winsock2",
+          "body": "J'ai conçu et développé un serveur HTTP/1.1 léger à partir de zéro en C (C11) sous Windows avec CMake, en utilisant l'API native Winsock2 (winsock2.h) et des sockets TCP non bloquants, sans dépendance à des frameworks réseau externes. L'objectif du projet est d'implémenter de bout en bout la gestion bas niveau des connexions réseau, le multiplexage d'entrées/sorties et le protocole HTTP.\n\nJ'ai structuré l'application selon une architecture modulaire afin de séparer les responsabilités : gestion des sockets TCP (socket), boucle événementielle (server), analyse et sérialisation HTTP (http), ainsi que le routage des requêtes (router). Pour gérer plusieurs clients simultanément sans blocage, j'ai mis en place une boucle événementielle mono-thread reposant sur WSAPoll(), accompagnée d'un suivi de progression pour gérer les envois partiels (partial sends) sur les sockets.\nLe serveur prend en charge le parsing des requêtes HTTP (méthodes, cibles, versions, en-têtes et corps), la sérialisation des réponses, le routage dynamique vers des gestionnaires dédiés, le service de fichiers statiques HTML ainsi qu'un point d'accès API (/ping).",
           "bullets": [
-            "Développé un serveur HTTP/1.1 modulaire en C sous Windows (Winsock2, MSYS2 GCC) reposant sur un multiplexage d'E/S non bloquantes via WSAPoll et un pool de threads pour la gestion des connexions concurrentes.",
-            "Conçu une architecture découplée (couche socket, moteur serveur, parseur/sérialiseur HTTP/1.1 et base de routage) isolant le traitement bas niveau des sockets TCP de la logique applicative."
+            "Développé un serveur HTTP/1.1 modulaire en C11 sous Windows (Winsock2, CMake) reposant sur une boucle événementielle mono-thread basée sur WSAPoll() et des sockets TCP non bloquants pour gérer les connexions concurrentes.",
+            "Implémenté le parsing des requêtes HTTP, la sérialisation des réponses, la gestion des envois partiels sur socket, le routage des requêtes et le service de fichiers statiques HTML."
           ],
           "skills": [
             "C",
@@ -225,7 +224,6 @@
             "Programmation Socket",
             "Programmation système",
             "Multiplexage d'E/S",
-            "Multithreading",
             "GCC",
             "CMake",
             "Git"
@@ -494,7 +492,6 @@
           "TCP/IP",
           "Network Programming",
           "Systems Programming",
-          "Multithreading",
           "PyQt5",
           "Git",
           "GitHub Actions (CI/CD)",
@@ -635,10 +632,10 @@
         {
           "id": "e-mxp8zbn4",
           "title": "Lightweight HTTP/1.1 Server in C - TCP Sockets / Winsock2",
-          "body": "I designed and built a lightweight HTTP/1.1 server from scratch in C on Windows (compiled with GCC via MSYS2) using the native Winsock2 API (winsock2.h) and non-blocking TCP sockets, without relying on external networking frameworks. The goal of the project is to implement low-level connection handling, I/O multiplexing, and HTTP protocol framing from the ground up.\nI structured the codebase into decoupled modules to enforce separation of concerns: TCP socket management (socket), server lifecycle and concurrency (server), HTTP request parsing and response framing (http), and resource routing (router). To handle concurrent connections, I implemented non-blocking I/O multiplexing using WSAPoll paired with a worker thread pool.\nThe socket layer, concurrency engine, and manual HTTP/1.1 parser/serializer (headers, status codes, and error handling) are complete, with the routing baseplate in place to finalize method- and path-based dispatch.",
+          "body": "I designed and built a lightweight HTTP/1.1 server from scratch in C (C11) on Windows using CMake, the native Winsock2 API (winsock2.h), and non-blocking TCP sockets, without relying on external networking frameworks. The goal of the project is to implement low-level connection handling, I/O multiplexing, and HTTP protocol framing from the ground up.\nI structured the codebase into decoupled modules to enforce separation of concerns: TCP socket management (socket), the event-driven server core (server), HTTP request parsing and response serialization (http), and request routing (router). To handle concurrent client connections without blocking, I implemented a single-threaded WSAPoll() event loop alongside transmission progress tracking to handle partial socket sends.\nThe server supports HTTP request parsing (methods, targets, versions, headers, and bodies), response serialization, route registration and handler dispatch, static HTML file serving, and a /ping API endpoint.",
           "bullets": [
-            "Built a modular HTTP/1.1 server from scratch in C on Windows (Winsock2, MSYS2 GCC) using non-blocking TCP sockets, WSAPoll I/O multiplexing, and a thread pool for concurrent connection handling.",
-            "Architected a decoupled codebase (socket layer, server core, manual HTTP/1.1 parser/serializer, and routing baseplate) to isolate low-level network I/O from application dispatch logic."
+            "Built a modular HTTP/1.1 server from scratch in C11 on Windows (Winsock2, CMake) using non-blocking TCP sockets and a single-threaded WSAPoll() event loop for concurrent client handling.",
+            "Implemented HTTP request parsing, response serialization, partial socket send tracking, request routing, and static HTML file serving."
           ],
           "skills": [
             "C",
@@ -647,7 +644,6 @@
             "HTTP",
             "Socket programming",
             "I/O Multiplexing",
-            "Multithreading",
             "Systems programming",
             "GCC",
             "CMake",

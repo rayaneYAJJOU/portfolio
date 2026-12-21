@@ -186,7 +186,13 @@
             "R",
             "Docker",
             "Science des données",
-            "NLP"
+            "NLP",
+            "LLM",
+            "SparQL",
+            "Spark",
+            "Hadoop",
+            "MapReduce",
+            "Big Data"
           ]
         },
         {
@@ -607,7 +613,13 @@
             "R",
             "Docker",
             "Data Science",
-            "NLP"
+            "NLP",
+            "LLM",
+            "SparQL",
+            "Spark",
+            "Hadoop",
+            "MapReduce",
+            "Big Data"
           ]
         },
         {

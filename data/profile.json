@@ -79,7 +79,8 @@
           "Linux (Ubuntu)",
           "Oracle Cloud Infrastructure (OCI)",
           "Simulation Monte Carlo",
-          "Modélisation multi-agents"
+          "Modélisation multi-agents",
+          "FastAPI"
         ]
       }
     ],
@@ -506,7 +507,8 @@
           "Linux (Ubuntu)",
           "Oracle Cloud Infrastructure (OCI)",
           "Monte Carlo Simulation",
-          "Agent Based Modeling"
+          "Agent Based Modeling",
+          "FastAPI"
         ]
       }
     ],
